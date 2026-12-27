@@ -37,3 +37,10 @@ One local SQLite database sits between a Xiaomi cloud adapter (write side) and f
 - Missing data is not zero. Analytics return `None`/empty for absent data, and `find_data_gaps` exists so callers can tell "not worn / not synced" from "value 0". Keep that distinction in new features.
 - `mcp` is pinned `<2` (the 2.x SDK removed `Server.list_tools`).
 - User-facing strings (CLI, errors, README) are Chinese; code and identifiers are English.
+
+## Git
+
+- 远端：`origin` = `HUAYUE1024/mi-fitness-mcp-cn`（上游），`fork` = `DuanZGit/mi-fitness-mcp-cn`；当前分支 `fix/sleep-stage-mapping`
+- 提交信息：`type(scope): 中文描述`（feat/fix/chore/docs/refactor/perf/test/revert），一个提交一件事，只 `git add <具体路径>`
+- 推送：`git push origin <分支>`；回滚一律 `git revert <sha>`，不改写历史、不 force push 主干（pre-push hook 拦截）
+- 改动推到 `fork`：`git push fork <分支>`，再开 PR 回上游
